@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cloudy — e-Portfolio | Nur Arisya Hadhirah | A212009</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  :root {
+    --rose:    #7B1E3A;
+    --rose-lt: #C4526A;
+    --blush:   #FFF0F5;
+    --petal:   #F9D0DC;
+    --mist:    #F3E8ED;
+    --ink:     #2C1A22;
+    --gray:    #7A6672;
+    --white:   #FFFFFF;
+    --card-shadow: 0 2px 16px rgba(123,30,58,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blush);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--petal);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 60px;
+  }
+
+  .nav-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--rose);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--gray);
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--rose); }
+
+  /* HERO */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 5% 80px;
+    background: linear-gradient(160deg, var(--blush) 60%, var(--petal) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(196,82,106,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--petal);
+    color: var(--rose);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    color: var(--rose);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose-lt);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--gray);
+    max-width: 520px;
+    margin-bottom: 32px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pill {
+    background: var(--white);
+    border: 1px solid var(--petal);
+    color: var(--rose);
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 20px;
+  }
+
+  .sdg-card {
+    margin-top: 40px;
+    background: var(--white);
+    border: 1px solid var(--petal);
+    border-radius: 16px;
+    padding: 20px 28px;
+    max-width: 480px;
+    box-shadow: var(--card-shadow);
+    text-align: left;
+  }
+
+  .sdg-card .label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rose-lt);
+    margin-bottom: 6px;
+  }
+
+  .sdg-card p {
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 80px 5%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rose-lt);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    color: var(--rose);
+    margin-bottom: 40px;
+  }
+
+  /* CARDS */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--petal);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(123,30,58,0.13);
+  }
+
+  .card-video {
+    width: 100%;
+    aspect-ratio: 16/9;
+  }
+
+  .card-video iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  .card-body { padding: 20px 22px 24px; }
+
+  .card-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--rose-lt);
+    margin-bottom: 6px;
+  }
+
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--rose);
+    margin-bottom: 10px;
+  }
+
+  .card-text {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  /* PROJECT CARDS */
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--petal);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 32px;
+    transition: transform 0.2s;
+  }
+
+  .project-card:hover { transform: translateY(-3px); }
+
+  .project-video {
+    width: 100%;
+    aspect-ratio: 16/9;
+  }
+
+  .project-video iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  .project-body { padding: 28px 32px 32px; }
+
+  .project-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--rose);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--rose);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 10px;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn:hover { background: var(--rose-lt); }
+
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--rose);
+    color: var(--rose);
+    margin-left: 8px;
+  }
+
+  .btn-outline:hover { background: var(--blush); }
+
+  .problem-box {
+    background: var(--mist);
+    border-left: 3px solid var(--rose);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .lessons {
+    margin-top: 14px;
+    font-size: 0.88rem;
+    color: var(--gray);
+  }
+
+  /* REFLECTION */
+  .reflection-block {
+    background: var(--white);
+    border: 1px solid var(--petal);
+    border-radius: 20px;
+    padding: 36px 40px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .reflection-block p {
+    font-size: 1.02rem;
+    color: var(--ink);
+    line-height: 1.8;
+  }
+
+  /* SKILLS */
+  .skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .skill-chip {
+    background: var(--white);
+    border: 1.5px solid var(--petal);
+    color: var(--rose);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 20px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .skill-chip:hover {
+    background: var(--petal);
+    border-color: var(--rose-lt);
+  }
+
+  /* RESOURCES */
+  .resource-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .resource-list li {
+    background: var(--white);
+    border: 1px solid var(--petal);
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 0.9rem;
+    color: var(--ink);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .resource-list li::before {
+    content: '→';
+    color: var(--rose-lt);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--rose);
+    color: rgba(255,255,255,0.85);
+    text-align: center;
+    padding: 32px 5%;
+    font-size: 0.85rem;
+  }
+
+  footer strong { color: var(--white); }
+
+  /* DIVIDER */
+  .divider {
+    width: 48px;
+    height: 3px;
+    background: var(--petal);
+    border-radius: 2px;
+    margin-bottom: 32px;
+  }
+
+  /* RESPONSIVE NAV */
+  @media (max-width: 640px) {
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 0.78rem; }
+    section { padding: 60px 4%; }
+    .project-body { padding: 20px; }
+    .reflection-block { padding: 24px; }
+  }
+
+  @media (max-width: 480px) {
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#home">☁️ Cloudy</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#labs">Labs</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#resources">Resources</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" style="max-width:100%; padding:0;">
+  <div class="hero">
+    <div class="hero-badge">TK2323 / TM2213 — Mobile Programming</div>
+    <h1>Nur Arisya Hadhirah<br/><em>Mobile Programming Portfolio</em></h1>
+    <p class="hero-sub">
+      A software engineering student at Universiti Kebangsaan Malaysia building meaningful Android apps that support mental wellness and sustainable development.
+    </p>
+    <div class="hero-meta">
+      <span class="pill">A212009</span>
+      <span class="pill">Dr Nazatul Aini</span>
+      <span class="pill">SDG 3 — Good Health & Well-Being</span>
+    </div>
+    <div class="sdg-card">
+      <div class="label">My SDG Commitment</div>
+      <p>SDG 3 — Good Health and Well-Being. Mental health is often overlooked in our fast-paced student lives. I built Cloudy to make daily wellness support accessible, gentle, and personal — right from your phone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LABS -->
+<section id="labs" style="max-width:1100px; margin:0 auto; padding:80px 5%;">
+  <div class="section-label">Lab Work</div>
+  <h2 class="section-title">Lab Submissions</h2>
+  <div class="divider"></div>
+  <div class="grid">
+
+    <!-- Lab 1 -->
+    <div class="card">
+      <div class="card-video">
+        <iframe src="https://www.youtube.com/embed/lwmgjAOd954" allowfullscreen title="Lab 1 UI"></iframe>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Lab 1</div>
+        <div class="card-title">UI Design with Jetpack Compose</div>
+        <p class="card-text">In this lab I built my first Compose UI, learning how to structure layouts using Column, Row, and Box. It was my introduction to declarative UI and how Compose redraws components when state changes. This foundation shaped everything I built afterwards.</p>
+      </div>
+    </div>
+
+    <!-- Lab 2 -->
+    <div class="card">
+      <div class="card-video">
+        <iframe src="https://www.youtube.com/embed/hVJVtd2hEus" allowfullscreen title="Lab 2 Interaction"></iframe>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Lab 2</div>
+        <div class="card-title">Interaction & State Management</div>
+        <p class="card-text">This lab taught me how to handle user input and manage state using remember and mutableStateOf. I learned how Compose reacts to state changes and updates the UI automatically. Understanding state flow here was key to building the mood tracker in Cloudy.</p>
+      </div>
+    </div>
+
+    <!-- Lab 3 -->
+    <div class="card">
+      <div class="card-video">
+        <iframe src="https://www.youtube.com/embed/Ibwy2erXruM" allowfullscreen title="Lab 3 Material Design"></iframe>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Lab 3</div>
+        <div class="card-title">Material Design 3</div>
+        <p class="card-text">I applied Material Design 3 components — cards, buttons, top app bars, and colour theming. This lab helped me understand how to make apps feel polished and consistent. The rose and blush palette I used in Cloudy was inspired by experimenting here.</p>
+      </div>
+    </div>
+
+    <!-- Lab 4 -->
+    <div class="card">
+      <div class="card-video">
+        <iframe src="https://www.youtube.com/embed/nKLp6zSI0Ds" allowfullscreen title="Lab 4 Navigation"></iframe>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Lab 4</div>
+        <div class="card-title">Navigation with NavHost</div>
+        <p class="card-text">This lab introduced multi-screen navigation using NavController and NavHost in Compose. I learned how to pass data between screens and structure a navigation graph. This directly enabled the 11-screen navigation flow in Cloudy.</p>
+      </div>
+    </div>
+
+    <!-- Lab 5 -->
+    <div class="card">
+      <div class="card-video">
+        <iframe src="https://www.youtube.com/embed/nKLp6zSI0Ds" allowfullscreen title="Lab 5 Room"></iframe>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Lab 5</div>
+        <div class="card-title">Local Persistence with Room</div>
+        <p class="card-text">I implemented Room Database with Entity, Dao, and Database classes to persist data locally. Learning the full data flow — from ViewModel to Repository to Dao — was the most important technical skill of the course. I used this directly for mood and journal storage in Project 2.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="max-width:1100px; margin:0 auto; padding:80px 5%;">
+  <div class="section-label">Project Work</div>
+  <h2 class="section-title">Project Submissions</h2>
+  <div class="divider"></div>
+
+  <!-- Project 1 -->
+  <div class="project-card">
+    <div class="project-video">
+      <iframe src="https://www.youtube.com/embed/KeZnd_6hQWo" allowfullscreen title="Project 1 VSR"></iframe>
+    </div>
+    <div class="project-body">
+      <div class="project-header">
+        <div>
+          <div class="card-tag">Project 1 — Lab 4 + Working Features</div>
+          <div class="project-title">☁️ Cloudy — Mental Wellness App</div>
+        </div>
+        <div>
+          <a class="btn" href="https://drive.google.com/drive/folders/1OMuIQt5VOODMW1Sa-wO-zyUCwebEeeKf?usp=sharing" target="_blank">View Project</a>
+        </div>
+      </div>
+      <div class="problem-box">
+        <strong>Problem Statement:</strong> Many students struggle with mental health but lack accessible tools for daily self-care. Cloudy provides a gentle, private space to check in with your mood, journal your thoughts, and find calm — all within one app.
+      </div>
+      <p class="lessons">
+        <strong>Lessons learned:</strong> Project 1 taught me how to combine Navigation, ViewModel, and state management into a cohesive multi-screen app. I learned how to structure an app around an SDG theme and design a UI that feels emotionally supportive. Getting feedback during the Live Q&A helped me identify where the user flow could be clearer and more intuitive.
+      </p>
+    </div>
+  </div>
+
+  <!-- Project 2 -->
+  <div class="project-card">
+    <div class="project-video">
+      <iframe src="https://www.youtube.com/embed/tSjJvx_fN7Y" allowfullscreen title="Project 2 VSR"></iframe>
+    </div>
+    <div class="project-body">
+      <div class="project-header">
+        <div>
+          <div class="card-tag">Project 2 — Lab 5 + API + Sensors + Cloud</div>
+          <div class="project-title">☁️ Cloudy — Advanced Wellness</div>
+        </div>
+        <div>
+          <a class="btn" href="https://github.com/arisya-star/A212009_Arisya_NazatulAini_Project2" target="_blank">View on GitHub</a>
+          <a class="btn btn-outline" href="https://drive.google.com/drive/folders/1eP9xH_WPwKvwO06FofZ6tJiHhmfnGkWq?usp=sharing" target="_blank">Drive</a>
+        </div>
+      </div>
+      <div class="problem-box">
+        <strong>Problem Statement:</strong> Cloudy was extended with live data, hardware sensors, and cloud sync to make wellness support smarter and more connected. Users now get real-time weather-based mood suggestions, a shake-to-calm panic relief feature, persistent journaling via Room, and community data backup through Firebase Firestore.
+      </div>
+      <p class="lessons">
+        <strong>Lessons learned:</strong> Project 2 was the most technically challenging work I have done — integrating four pillars (Room, Firebase, Retrofit APIs, and two hardware sensors) into one cohesive app required careful architecture. I learned how the MVVM pattern keeps code clean when features grow complex, and how coroutines make background tasks like API calls safe and efficient. Most importantly I learned that good app design is not just about features — it is about how those features make the user feel.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+<!-- REFLECTION -->
+<section id="reflection" style="max-width:1100px; margin:0 auto; padding:80px 5%;">
+  <div class="section-label">Learning Journey</div>
+  <h2 class="section-title">Reflection</h2>
+  <div class="divider"></div>
+  <div class="reflection-block">
+    <p>
+      Starting from Lab 1 where I could barely build a single screen in Jetpack Compose, to Project 2 where I built an 11-screen app with live APIs, GPS, accelerometer, Room database, and Firebase — this course has been one of the most intense and rewarding experiences of my degree. Each lab built on the last, and by the time I reached Project 2, I could see how every concept connected: state flows into ViewModel, ViewModel talks to Repository, Repository calls the database or API, and the UI reacts automatically. The hardest moment was debugging the GPS location issue — switching from lastLocation to getCurrentLocation taught me that understanding why something fails matters more than just fixing it. I am most proud of the shake-to-calm feature in Cloudy: it combines the accelerometer sensor, a live affirmation API, and a breathing guide dialog — three technical pillars working together to genuinely help someone in a moment of anxiety, which is exactly what SDG 3 means to me.
+    </p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="max-width:1100px; margin:0 auto; padding:80px 5%;">
+  <div class="section-label">Tech Stack</div>
+  <h2 class="section-title">Skills</h2>
+  <div class="divider"></div>
+  <div class="skills-wrap">
+    <span class="skill-chip">Kotlin</span>
+    <span class="skill-chip">Jetpack Compose</span>
+    <span class="skill-chip">MVVM Architecture</span>
+    <span class="skill-chip">Room Database</span>
+    <span class="skill-chip">Firebase Firestore</span>
+    <span class="skill-chip">Retrofit2</span>
+    <span class="skill-chip">REST APIs</span>
+    <span class="skill-chip">GPS / FusedLocationProvider</span>
+    <span class="skill-chip">Accelerometer Sensor</span>
+    <span class="skill-chip">Navigation Compose</span>
+    <span class="skill-chip">StateFlow & Coroutines</span>
+    <span class="skill-chip">Material Design 3</span>
+    <span class="skill-chip">Android Studio</span>
+    <span class="skill-chip">GitHub</span>
+    <span class="skill-chip">Dark Mode Support</span>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources" style="max-width:1100px; margin:0 auto; padding:80px 5%;">
+  <div class="section-label">References</div>
+  <h2 class="section-title">Resources & References</h2>
+  <div class="divider"></div>
+  <ul class="resource-list">
+    <li>Open-Meteo API — free, open-source weather API used for live weather data in WeatherScreen. https://open-meteo.com</li>
+    <li>Affirmations.dev API — free public API for positive affirmations used in the Panic Relief dialog. https://affirmations.dev</li>
+    <li>Retrofit2 by Square — HTTP client library for Android used to call REST APIs. https://square.github.io/retrofit</li>
+    <li>Room Persistence Library — Android Jetpack library for local SQLite database. https://developer.android.com/training/data-storage/room</li>
+    <li>Firebase Firestore — Google cloud database for remote data sync. https://firebase.google.com/docs/firestore</li>
+    <li>Google Play Services Location — FusedLocationProviderClient for GPS coordinates. https://developers.google.com/android/reference/com/google/android/gms/location/FusedLocationProviderClient</li>
+    <li>Jetpack Compose Documentation — official Android UI toolkit documentation. https://developer.android.com/compose</li>
+    <li>AI Assistance — Claude (Anthropic) was used to assist with debugging, code explanations, and e-Portfolio generation during this project.</li>
+  </ul>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Nur Arisya Hadhirah Binti Mohd Shaimee</strong> · A212009 · TK2323/TM2213 Mobile Programming<br/>
+  Universiti Kebangsaan Malaysia · Instructor: Dr Nazatul Aini · 2026
+</footer>
+
+</body>
+</html>
